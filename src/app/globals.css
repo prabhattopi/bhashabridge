@@ -1,26 +1,167 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), var(--font-devanagari), var(--font-bengali),
+    var(--font-tamil), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-ink-muted);
+  --color-line: var(--border-line);
+
+  --color-brand: var(--accent-brand);
+  --color-brand-hover: var(--accent-brand-hover);
+  --color-brand-soft: var(--accent-brand-soft);
+
+  --color-jargon: var(--accent-jargon);
+  --color-jargon-soft: var(--accent-jargon-soft);
+
+  --color-barrier: var(--accent-barrier);
+  --color-barrier-soft: var(--accent-barrier-soft);
+
+  --color-success: var(--accent-success);
+  --color-success-soft: var(--accent-success-soft);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Default calm daylight classroom palette */
+:root {
+  --bg-canvas: #f8f7f3;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f0eee7;
+  --text-ink: #172030;
+  --text-ink-muted: #4b5563;
+  --border-line: #ddd9ce;
+
+  --accent-brand: #0f766e;
+  --accent-brand-hover: #115e59;
+  --accent-brand-soft: #e6f4f1;
+
+  --accent-jargon: #92400e;
+  --accent-jargon-soft: #fef3c7;
+
+  --accent-barrier: #9f1239;
+  --accent-barrier-soft: #fff1f2;
+
+  --accent-success: #166534;
+  --accent-success-soft: #dcfce7;
+
+  --reading-size: 1.0625rem;
+  --reading-leading: 1.75;
+}
+
+/* Low-vision High Contrast Mode (strong ink, borders, and highlights) */
+:root[data-contrast="high"] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f3f4f6;
+  --text-ink: #000000;
+  --text-ink-muted: #111827;
+  --border-line: #000000;
+
+  --accent-brand: #0038a8;
+  --accent-brand-hover: #002366;
+  --accent-brand-soft: #e0ecff;
+
+  --accent-jargon: #000000;
+  --accent-jargon-soft: #fff176;
+
+  --accent-barrier: #8b0000;
+  --accent-barrier-soft: #ffe4e4;
+
+  --accent-success: #004d00;
+  --accent-success-soft: #d9f99d;
+}
+
+/* Dynamic reading prose size controlled by Accessibility Toolbar */
+:root[data-font-scale="sm"] {
+  --reading-size: 0.95rem;
+  --reading-leading: 1.65;
+}
+:root[data-font-scale="md"] {
+  --reading-size: 1.0625rem;
+  --reading-leading: 1.75;
+}
+:root[data-font-scale="lg"] {
+  --reading-size: 1.2rem;
+  --reading-leading: 1.85;
+}
+:root[data-font-scale="xl"] {
+  --reading-size: 1.375rem;
+  --reading-leading: 1.95;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Adaptive body prose class for explanation cards */
+.reading-prose {
+  font-size: var(--reading-size);
+  line-height: var(--reading-leading);
+}
+
+/* Clickable inline English technical term chip */
+.jargon-inline {
+  background-color: var(--accent-jargon-soft);
+  color: var(--accent-jargon);
+  border-bottom: 2px dotted var(--accent-jargon);
+  border-radius: 0.35rem;
+  padding: 0.05rem 0.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.jargon-inline:hover,
+.jargon-inline:focus-visible {
+  border-bottom-style: solid;
+  filter: brightness(0.96);
+}
+
+/* Clear keyboard-only focus ring for inclusive navigation */
+:focus-visible {
+  outline: 3px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+/* Skip link: visually hidden until focused via Tab key */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background: var(--accent-brand);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

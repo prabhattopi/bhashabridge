@@ -1,69 +1,109 @@
-import Image from "next/image";
+import { BookOpen, Contrast, Languages, ShieldCheck } from "lucide-react";
+import { UnlockRequestSchema } from "@/lib/schemas";
+import { LANGUAGE_OPTIONS } from "@/types";
 
-export default function Home() {
+export default function HomePage() {
+  // Quick server-side sanity check confirming Zod v4 schema is wired cleanly
+  const sampleCheck = UnlockRequestSchema.safeParse({
+    text: "Photosynthesis converts light energy into chemical energy inside chloroplasts using chlorophyll.",
+    language: "hinglish",
+    subject: "Biology",
+  });
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main
+      id="main-content"
+      className="mx-auto flex min-h-screen max-w-5xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8"
+    >
+      <header className="flex flex-col gap-3 border-b border-line pb-6">
+        <div className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
+          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Phase 2 — Design System & Schema Check</span>
+        </div>
+        <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          BhashaBridge
+        </h1>
+        <p className="max-w-2xl text-base text-ink-muted">
+          Code-Switching Concept Unlocker for regional-medium students — keeping
+          technical English terms intact while explaining core ideas clearly.
+        </p>
+      </header>
+
+      <section
+        aria-labelledby="languages-heading"
+        className="grid gap-4 sm:grid-cols-2"
+      >
+        <div className="sm:col-span-2 flex items-center gap-2">
+          <Languages className="h-5 w-5 text-brand" aria-hidden="true" />
+          <h2 id="languages-heading" className="text-lg font-semibold text-ink">
+            Supported Languages & Script Check
+          </h2>
+        </div>
+
+        {LANGUAGE_OPTIONS.map((lang) => (
+          <article
+            key={lang.id}
+            className="rounded-xl border border-line bg-surface p-4 shadow-xs"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-semibold text-ink">{lang.label}</h3>
+              <span className="rounded-md bg-surface-muted px-2 py-0.5 font-mono text-xs font-medium text-ink-muted">
+                {lang.shortTag}
+              </span>
+            </div>
+            <p className="mt-1 text-base font-medium text-brand">
+              {lang.nativeLabel}
+            </p>
+            <p className="mt-2 text-sm text-ink-muted">{lang.description}</p>
+          </article>
+        ))}
+      </section>
+
+      <section
+        aria-labelledby="tokens-heading"
+        className="grid gap-4 sm:grid-cols-2"
+      >
+        <div className="sm:col-span-2 flex items-center gap-2">
+          <Contrast className="h-5 w-5 text-brand" aria-hidden="true" />
+          <h2 id="tokens-heading" className="text-lg font-semibold text-ink">
+            Before vs After Surface Preview
+          </h2>
+        </div>
+
+        <article className="rounded-xl border border-line bg-barrier-soft p-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-barrier">
+            Before — Standard Barrier
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <p className="reading-prose mt-2 text-ink">
+            &ldquo;An idempotent HTTP method guarantees that multiple identical
+            requests produce the same server state as a single request.&rdquo;
+          </p>
+        </article>
+
+        <article className="rounded-xl border border-line bg-surface p-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-brand">
+            After — AccessED Code-Switched Mode
+          </p>
+          <p className="reading-prose mt-2 text-ink">
+            Agar aap ek{" "}
+            <button type="button" className="jargon-inline">
+              Idempotent
+            </button>{" "}
+            request ko 1 baar bhejo ya 5 baar, server ka final result same
+            rahega — bilkul lift ke floor button ki tarah.
+          </p>
+        </article>
+      </section>
+
+      <footer className="mt-auto flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface-muted px-4 py-3 text-sm text-ink-muted">
+        <ShieldCheck className="h-4 w-4 text-success" aria-hidden="true" />
+        <span>
+          Zod v4 validation status:{" "}
+          <strong className="text-success">
+            {sampleCheck.success ? "Active & Passing" : "Failed"}
+          </strong>
+        </span>
+      </footer>
+    </main>
   );
 }
