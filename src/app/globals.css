@@ -165,3 +165,24 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Clean classroom handout when using Print / Save PDF */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .skip-link {
+    display: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+
+  article,
+  section {
+    box-shadow: none !important;
+  }
+}
